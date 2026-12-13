@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masa Skincare | Rust voor je huid, uit de Dode Zee</title>
+<meta name="description" content="Concept voor een nieuwe homepage van Masa Skincare, gemaakt door Monoline.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1A557A;--blue-d:#123E5A;--sand:#A9957B;--sand-l:#EFE8DE;--cream:#F8F5F0;--paper:#FFFFFF;
+  --ink:#33373D;--mute:#6B7079;--line:#E6DFD4;--star:#B8966A;
+  --serif:"Abhaya Libre",Georgia,serif;--sans:"Poppins",system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:14px;--max:1200px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--blue-d);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:24px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);font-weight:500}
+.lead{color:var(--mute);font-size:16px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.02em;transition:background .2s,transform .2s,color .2s}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-d)}
+.btn-o{border:1px solid var(--blue);color:var(--blue)}.btn-o:hover{background:var(--blue);color:#fff}
+.btn:active{transform:scale(.98)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stars{display:inline-flex;gap:2px;color:var(--star)}
+.stars svg{width:14px;height:14px;fill:currentColor}
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{margin-top:10px}
+
+/* concept + usp */
+.concept{background:var(--blue-d);color:#D9E4EC;font-size:13px;text-align:center;padding:7px 16px}
+.concept b{color:#fff;font-weight:500}
+.usp{background:var(--sand-l);font-size:13px;color:var(--ink);overflow:hidden;white-space:nowrap}
+.usp-track{display:inline-flex;gap:48px;padding:9px 0;animation:tick 32s linear infinite}
+.usp span{display:inline-flex;align-items:center;gap:8px}
+.usp span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sand)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{position:relative;padding:4px 0}
+.nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--blue);transition:width .25s}
+.nav a:hover:after{width:100%}
+.logo img{height:54px;width:auto}
+.hd-r{display:flex;justify-content:flex-end;gap:6px}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--cream)}
+.cnt{position:absolute;top:4px;right:3px;min-width:18px;height:18px;border-radius:9px;background:var(--blue);color:#fff;font-size:11px;font-weight:500;display:grid;place-items:center;padding:0 5px}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:0;background:var(--cream)}
+.hero-g{display:grid;grid-template-columns:1fr 1.1fr;min-height:620px}
+.hero-t{padding:80px 56px 80px max(22px,calc((100vw - var(--max))/2 + 22px));display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(44px,6vw,76px)}
+.hero h1 em{font-style:normal;color:var(--sand)}
+.hero .lead{font-size:17px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.proof b{color:var(--ink);font-weight:500}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-tag{position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 16px;font-size:13px;max-width:270px;backdrop-filter:blur(6px)}
+.hero-tag b{display:block;font-family:var(--serif);font-size:19px;color:var(--blue-d);font-weight:500}
+
+/* trust */
+.trust{padding:30px 0;border-bottom:1px solid var(--line)}
+.trust-g{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-i{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.trust-i i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue)}
+
+/* quiz */
+.quiz{background:var(--paper)}
+.quiz-box{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:22px;overflow:hidden;background:var(--sand-l)}
+.quiz-img{position:relative;min-height:520px}
+.quiz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quiz-c{padding:54px 52px;display:flex;flex-direction:column;gap:18px}
+.q-prog{display:flex;gap:6px}
+.q-prog i{height:3px;flex:1;border-radius:2px;background:rgba(26,85,122,.15);transition:background .3s}
+.q-prog i.on{background:var(--blue)}
+.q-step{display:none;flex-direction:column;gap:16px;animation:fade .35s ease}
+.q-step.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q-step h3{font-size:30px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;border:1px solid transparent;border-radius:12px;padding:16px 18px;text-align:left;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt b{display:block;font-weight:500;color:var(--blue-d)}
+.opt small{color:var(--mute);font-size:13px}
+.q-back{align-self:flex-start;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.res{display:grid;grid-template-columns:120px 1fr;gap:18px;background:#fff;border-radius:16px;padding:16px}
+.res img{width:120px;height:150px;object-fit:cover;border-radius:10px}
+.res h4{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--blue-d);line-height:1.1}
+.res p{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.res .price{font-weight:500;color:var(--ink)}
+.tip{font-size:14px;background:rgba(255,255,255,.6);border-left:2px solid var(--sand);padding:10px 14px;border-radius:0 10px 10px 0}
+
+/* routines */
+.routines{background:var(--cream)}
+.rt-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rt{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rt-img{aspect-ratio:4/4.3;overflow:hidden;position:relative}
+.rt-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rt:hover .rt-img img{transform:scale(1.04)}
+.badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--blue-d);font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px}
+.rt-b{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.rt-b h3{font-size:27px}
+.rt-b>p{font-size:14px;color:var(--mute)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;font-size:13.5px;counter-increment:s}
+.steps li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--sand-l);color:var(--blue-d);font-size:12px;font-weight:500;display:grid;place-items:center}
+.steps li span{color:var(--mute);font-size:12.5px}
+.rt-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.rt-f .p{font-size:19px;font-weight:500;color:var(--ink)}
+.rt-f s{font-size:13px;color:var(--mute);margin-left:6px}
+.rt-f .save{display:block;font-size:12px;color:var(--blue)}
+.add{height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:500;transition:background .2s}
+.add:hover{background:var(--blue-d)}
+.add.done{background:var(--sand)}
+.compleet{margin-top:22px;display:grid;grid-template-columns:1.2fr 1fr;background:var(--blue-d);color:#DCE6EE;border-radius:18px;overflow:hidden}
+.compleet-t{padding:44px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.compleet h3{color:#fff;font-size:34px}
+.compleet .kicker{color:#C9B79E}
+.compleet img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.compleet .add{background:#fff;color:var(--blue-d);align-self:flex-start;height:48px;padding:0 24px}
+
+/* products */
+.tabs{display:flex;gap:8px}
+.tab{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pr{display:flex;flex-direction:column;gap:10px}
+.pr-img{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--cream);position:relative}
+.pr-img img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.pr-img img.alt{position:absolute;inset:0;opacity:0}
+.pr:hover .pr-img img.alt{opacity:1}
+.qa{position:absolute;left:10px;right:10px;bottom:10px;height:42px;border-radius:999px;background:rgba(255,255,255,.95);font-size:13px;font-weight:500;color:var(--blue-d);opacity:0;transform:translateY(8px);transition:.25s}
+.pr:hover .qa,.qa:focus{opacity:1;transform:none}
+.pr h4{font-weight:400;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.pr .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.pr .meta b{font-weight:500;color:var(--ink);font-size:15px}
+.rv{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.pr[hidden]{display:none}
+
+/* dead sea */
+.sea{background:var(--paper)}
+.sea-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.sea-img{border-radius:20px;overflow:hidden;aspect-ratio:4/4.6}
+.sea-img img{width:100%;height:100%;object-fit:cover}
+.sea-t{display:flex;flex-direction:column;gap:20px}
+.min{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.min div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.min b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--blue)}
+.min span{font-size:13px;color:var(--mute)}
+.quote{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--blue-d);border-left:2px solid var(--sand);padding-left:18px}
+
+/* reviews */
+.reviews{background:var(--sand-l)}
+.rv-sum{display:flex;align-items:center;gap:14px}
+.rv-sum b{font-family:var(--serif);font-size:54px;font-weight:500;color:var(--blue-d);line-height:1}
+.rv-sum small{display:block;font-size:13px;color:var(--mute)}
+.rv-g{columns:3 280px;column-gap:18px}
+.card{break-inside:avoid;background:#fff;border-radius:16px;padding:22px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+.card p{font-size:14.5px}
+.card .who{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.card .who b{color:var(--ink);font-weight:500}
+.ver{font-size:11.5px;color:var(--blue)}
+
+/* story */
+.story{background:var(--paper)}
+.story-g{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.story-img{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.story-img img{border-radius:16px;width:100%;object-fit:cover;aspect-ratio:3/4}
+.story-img img:last-child{margin-top:48px}
+.story-t{display:flex;flex-direction:column;gap:18px}
+.story-t p{color:var(--mute)}
+.vals{display:flex;gap:10px;flex-wrap:wrap}
+.vals span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+
+/* faq */
+.faq{background:var(--cream)}
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:400;font-size:16px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--blue);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);font-size:14.5px;margin-top:10px;max-width:640px}
+.ship{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.ship td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.ship td:last-child{text-align:right;color:var(--ink)}
+
+/* news + footer */
+.news{background:var(--blue-d);color:#DCE6EE;padding:72px 0}
+.news-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.news h2{color:#fff}
+.news form{display:flex;gap:10px}
+.news input{flex:1;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;padding:0 22px;font:inherit}
+.news input::placeholder{color:#AFC3D2}
+.news .btn{background:#fff;color:var(--blue-d)}
+.news small{display:block;margin-top:10px;font-size:12.5px;color:#AFC3D2}
+footer{background:#0F3550;color:#B5C7D4;padding:64px 0 28px;font-size:14px}
+.ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px}
+footer a:hover{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{background:#fff;color:#0F3550;font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:6px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:12.5px}
+
+/* cart */
+.ov{position:fixed;inset:0;background:rgba(15,53,80,.35);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-size:26px}
+.free{padding:16px 22px;background:var(--cream);font-size:13.5px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.it h6{font-size:13.5px;font-weight:400;line-height:1.3}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:20px;text-align:center;font-size:13px}
+.it .pp{font-weight:500;font-size:14px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.dr-f{padding:18px 22px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:16px}
+.tot b{font-weight:500}
+.dr-f small{color:var(--mute);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--blue-d);color:#fff;font-size:13.5px;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:80;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* mobile nav */
+.mnav{position:fixed;inset:0;background:#fff;z-index:65;transform:translateX(-100%);transition:transform .35s;padding:24px;display:flex;flex-direction:column;gap:6px}
+.mnav.on{transform:none}
+.mnav a{font-family:var(--serif);font-size:32px;color:var(--blue-d);padding:6px 0;border-bottom:1px solid var(--line)}
+.sticky-m{display:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .pr-g{grid-template-columns:repeat(3,1fr)}
+  .rt-g{grid-template-columns:1fr 1fr}
+  .ft-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:800px){
+  section{padding:68px 0}
+  .nav{display:none}.menu-btn{display:grid}
+  .hd{height:64px}.logo img{height:44px}
+  .hero-g{grid-template-columns:1fr;min-height:0}
+  .hero-img{order:-1;aspect-ratio:4/3.3}
+  .hero-t{padding:34px 22px 44px}
+  .hero-tag{display:none}
+  .trust-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .quiz-box{grid-template-columns:1fr}
+  .quiz-img{min-height:220px}
+  .quiz-c{padding:30px 22px}
+  .opts{grid-template-columns:1fr}
+  .rt-g{grid-template-columns:1fr}
+  .compleet{grid-template-columns:1fr}
+  .compleet-t{padding:30px 24px}
+  .pr-g{grid-template-columns:1fr 1fr;gap:14px}
+  .qa{opacity:1;transform:none;height:36px;font-size:12px}
+  .sea-g,.story-g,.faq-g,.news-g{grid-template-columns:1fr;gap:34px}
+  .min{grid-template-columns:repeat(3,1fr)}
+  .min b{font-size:24px}
+  .news form{flex-direction:column}
+  .ft-g{grid-template-columns:1fr}
+  .sticky-m{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;transition:transform .3s}
+  .sticky-m.hide{transform:translateY(120%)}
+  .sticky-m .btn{flex:1;box-shadow:0 8px 24px rgba(15,53,80,.25)}
+  .res{grid-template-columns:90px 1fr}.res img{width:90px;height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>Concept van Monoline</b> voor Masa Skincare. Producten, prijzen en reviews komen uit jullie huidige webshop, de winkelwagen is een demo.</div>
+<div class="usp" aria-hidden="true"><div class="usp-track" id="usp"></div></div>
+
+<header>
+  <div class="wrap hd">
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#routine">Vind je routine</a>
+      <a href="#shop">Shop</a>
+      <a href="#dodezee">Dode Zee</a>
+      <a href="#verhaal">Ons verhaal</a>
+    </nav>
+    <button class="ib menu-btn" id="mopen" aria-label="Menu openen"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a href="#" class="logo" aria-label="Masa Skincare, naar boven"><img id="logo" alt="Masa Skincare"></a>
+    <div class="hd-r">
+      <a class="ib" href="#reviews" aria-label="Reviews"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></a>
+      <button class="ib" id="copen" aria-label="Winkelwagen openen"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cnt" id="cnt" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobiel menu">
+  <button class="ib" id="mclose" aria-label="Menu sluiten" style="align-self:flex-end"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#routine">Vind je routine</a>
+  <a href="#routines">Routines</a>
+  <a href="#shop">Alle producten</a>
+  <a href="#dodezee">De Dode Zee</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#verhaal">Ons verhaal</a>
+  <a href="#faq">Vragen</a>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="hero-g">
+    <div class="hero-t">
+      <span class="kicker">Dode Zee huidverzorging · Made in Jordan</span>
+      <h1>Rust voor je huid, <em>uit de Dode Zee.</em></h1>
+      <p class="lead">Natuurlijke huidverzorging met Dode Zee-mineralen. Bedacht door onze Nederlands-Palestijnse familie, gemaakt in Jordanië. Vegan, zonder SLS en parabenen, voor elk huidtype.</p>
+      <div class="hero-cta">
+        <a href="#routine" class="btn btn-p">Vind je routine in 3 vragen</a>
+        <a href="#shop" class="btn btn-o">Bekijk alles</a>
+      </div>
+      <div class="proof"><span class="stars" data-stars="5"></span><span><b id="avg">5,0</b> gemiddeld uit <b id="nrv">16</b> reviews</span></div>
+    </div>
+    <div class="hero-img">
+      <img id="heroimg" alt="Drie vrouwen met een Masa moddermasker en crème op het gezicht" fetchpriority="high">
+      <div class="hero-tag"><b>Rust. Balans. Comfort.</b>Een moment voor jezelf, ochtend en avond.</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-g">
+    <div class="trust-i"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19 13 11"/></svg></i>100% vegan</div>
+    <div class="trust-i"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5 11 15l4.5-5"/></svg></i>Niet getest op dieren</div>
+    <div class="trust-i"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></i>Zonder SLS en parabenen</div>
+    <div class="trust-i"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></i>Voor alle huidtypen</div>
+    <div class="trust-i"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 18h18M5 18l4-9 3 5 3-3 4 7"/></svg></i>Gemaakt in Jordanië</div>
+  </div>
+</div>
+
+<section class="quiz" id="routine">
+  <div class="wrap">
+    <div class="quiz-box reveal">
+      <div class="quiz-img"><img id="quizimg" alt="Masa producten op een handdoek" loading="lazy"></div>
+      <div class="quiz-c">
+        <span class="kicker">Vind je routine</span>
+        <div class="q-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <div class="q-step on" data-step="1">
+          <h3>Waar wil je mee beginnen?</h3>
+          <div class="opts">
+            <button class="opt" data-a="gezicht"><b>Mijn gezicht</b><small>Reinigen, verzorgen, beschermen</small></button>
+            <button class="opt" data-a="lichaam"><b>Mijn lichaam</b><small>Zachte, stevige huid en striae</small></button>
+            <button class="opt" data-a="alles"><b>Allebei</b><small>Gezicht én lichaam</small></button>
+            <button class="opt" data-a="cadeau"><b>Iets cadeau geven</b><small>Voor iemand anders</small></button>
+          </div>
+        </div>
+
+        <div class="q-step" data-step="2">
+          <h3>Wanneer neem je tijd voor je huid?</h3>
+          <div class="opts">
+            <button class="opt" data-a="am"><b>'s Ochtends</b><small>Fris de dag in, met SPF</small></button>
+            <button class="opt" data-a="pm"><b>'s Avonds</b><small>Rustig afsluiten en herstellen</small></button>
+            <button class="opt" data-a="ampm"><b>Allebei</b><small>De volledige gezichtsroutine</small></button>
+          </div>
+          <button class="q-back" data-back>Terug</button>
+        </div>
+
+        <div class="q-step" data-step="3">
+          <h3>Wat valt je het meest op aan je huid?</h3>
+          <div class="opts">
+            <button class="opt" data-a="vlek"><b>Vlekjes of onzuiverheden</b><small>Puistjes, littekens, pigment</small></button>
+            <button class="opt" data-a="droog"><b>Droog of trekkerig</b><small>Voelt snel strak aan</small></button>
+            <button class="opt" data-a="dof"><b>Dof</b><small>Mist glow</small></button>
+            <button class="opt" data-a="gevoelig"><b>Snel geïrriteerd</b><small>Roodheid, gevoelig</small></button>
+          </div>
+          <button class="q-back" data-back>Terug</button>
+        </div>
+
+        <div class="q-step" data-step="4">
+          <h3>Dit past bij jou</h3>
+          <div id="result"></div>
+          <button class="q-back" id="qreset">Opnieuw beginnen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="routines" id="routines">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Routines</span><h2>Drie stappen, minder nadenken.</h2></div>
+      <p class="lead">Elke routine bevat precies wat je nodig hebt, in de goede volgorde. Samen voordeliger dan los.</p>
+    </div>
+    <div class="rt-g" id="rtg"></div>
+    <div class="compleet reveal" id="compleet"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Alle producten</span><h2>Los proberen kan ook.</h2></div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-f="all" role="tab" aria-selected="true">Alles</button>
+        <button class="tab" data-f="face" role="tab" aria-selected="false">Gezicht</button>
+        <button class="tab" data-f="body" role="tab" aria-selected="false">Lichaam</button>
+      </div>
+    </div>
+    <div class="pr-g" id="prg"></div>
+  </div>
+</section>
+
+<section class="sea" id="dodezee">
+  <div class="wrap sea-g">
+    <div class="sea-img reveal"><img id="seaimg" alt="Masa crème op de huid" loading="lazy"></div>
+    <div class="sea-t reveal">
+      <span class="kicker">Waarom de Dode Zee</span>
+      <h2>Een van de meest mineraalrijke plekken ter wereld.</h2>
+      <p class="lead">Magnesium, calcium en kalium zitten hier in uitzonderlijk hoge concentraties. In Jordanië worden ze al generaties gebruikt om de huid te verzorgen en te kalmeren. Wij combineren ze met zachte, plantaardige ingrediënten zoals aloë vera, sheaboter en arganolie.</p>
+      <div class="min">
+        <div><b>Mg</b><span>Magnesium, helpt je huid vocht vast te houden</span></div>
+        <div><b>Ca</b><span>Calcium, van nature in de Dode Zee</span></div>
+        <div><b>K</b><span>Kalium, van nature in de Dode Zee</span></div>
+      </div>
+      <p class="quote">"Niet om te veranderen wie je bent, maar om je huid terug te brengen naar haar natuurlijke balans."</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Reviews</span><h2>Wat klanten zeggen.</h2></div>
+      <div class="rv-sum"><b id="avg2">5,0</b><div><span class="stars" data-stars="5"></span><small id="nrv2">uit 16 reviews in onze webshop</small></div></div>
+    </div>
+    <div class="rv-g" id="rvg"></div>
+  </div>
+</section>
+
+<section class="story" id="verhaal">
+  <div class="wrap story-g">
+    <div class="story-img reveal"><img id="st1" alt="Vrouw verzorgt haar huid met Masa" loading="lazy"><img id="st2" alt="Masa producten op een houten blad" loading="lazy"></div>
+    <div class="story-t reveal">
+      <span class="kicker">Ons verhaal</span>
+      <h2>Geen trend, maar een gevoel.</h2>
+      <p>Binnen onze Nederlands-Palestijnse familie was natuurlijke verzorging altijd belangrijk. Tijdens bezoeken aan Jordanië en de Dode Zee groeide de fascinatie voor wat de mineralen daar met je huid doen. En voor het ritueel eromheen: de rust, de eenvoud, de aandacht voor jezelf.</p>
+      <p>Daarom laten we alles ontwikkelen en maken in Jordanië, samen met lokale specialisten. Ook de verpakkingen. Zo steunen we de lokale economie en houden we de keten kort.</p>
+      <div class="vals"><span>Ethisch</span><span>Natuurlijk</span><span>Kwaliteit</span><span>Sinds 2021</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-g">
+    <div class="reveal">
+      <span class="kicker">Vragen</span>
+      <h2 style="margin-top:10px">Goed om te weten.</h2>
+      <p class="lead" style="margin-top:14px">Staat je vraag er niet bij? App of mail ons gerust.</p>
+      <a class="btn btn-o" style="margin-top:22px" href="#" onclick="return false">WhatsApp ons</a>
+    </div>
+    <div class="reveal">
+      <details open><summary>Wat kost verzenden en hoe snel is het er?</summary>
+        <table class="ship"><tbody>
+          <tr><td>Nederland, 1 tot 2 werkdagen</td><td>€ 4,95 · gratis vanaf € 35</td></tr>
+          <tr><td>België, 2 tot 5 werkdagen</td><td>€ 9,00</td></tr>
+          <tr><td>Rest van Europa, 2 tot 5 werkdagen</td><td>€ 15,00</td></tr>
+        </tbody></table>
+        <p>Op een werkdag voor 13:00 besteld? Dan verwerken we je bestelling dezelfde dag en gaat hij met PostNL de deur uit.</p>
+      </details>
+      <details><summary>Zijn de producten geschikt voor mijn huidtype?</summary><p>Ja. Al onze producten zijn binnen de EU goedgekeurd voor alle huidtypen. Waar het gebruik per huidtype verschilt, staat dat bij het product.</p></details>
+      <details><summary>Waar worden de producten gemaakt?</summary><p>In Jordanië, door een team met meer dan 10 jaar ervaring in Dode Zee-huidverzorging. Ook de verpakkingen worden daar lokaal gemaakt.</p></details>
+      <details><summary>Zit er alcohol of parfum in?</summary><p>We gebruiken cetylalcohol. Dat is een vette alcohol die de huid juist zacht maakt en vocht vasthoudt, en is niet te vergelijken met uitdrogende alcohol. Onze geuren zijn op oliebasis en blijven onder de allergiedrempel.</p></details>
+      <details><summary>Zijn jullie producten vegan en diervriendelijk?</summary><p>Ja. Alles is plantaardig en vegan, en we testen nooit op dieren.</p></details>
+      <details><summary>Kan ik retourneren?</summary><p>Ja, binnen 14 dagen na levering, als het product ongebruikt is en in de originele verpakking zit. Mail ons dan even voordat je het terugstuurt.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap news-g">
+    <div><span class="kicker" style="color:#C9B79E">Nieuwsbrief</span><h2 style="margin-top:10px">Als eerste weten wanneer er iets nieuws is.</h2></div>
+    <div>
+      <form id="nf"><input type="email" required placeholder="Je e-mailadres" aria-label="E-mailadres"><button class="btn" type="submit">Aanmelden</button></form>
+      <small>Acties, nieuwe producten en af en toe een skincare-tip. Geen spam.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <img id="logo2" alt="Masa Skincare" style="height:60px;width:auto;filter:brightness(0) invert(1);opacity:.9;margin-bottom:14px">
+        <p>Where the Dead Sea meets your skin.<br>Masa Skincare, 1068 HX Amsterdam<br>KvK 99383519</p>
+        <div class="pay"><span>iDEAL | Wero</span><span>Klarna</span><span>PayPal</span><span>Visa</span><span>Mastercard</span></div>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="#routines">Routines</a></li><li><a href="#shop">Gezicht</a></li><li><a href="#shop">Lichaam</a></li><li><a href="#routine">Vind je routine</a></li></ul></div>
+      <div><h5>Info</h5><ul><li><a href="#verhaal">Ons verhaal</a></li><li><a href="#faq">Verzenden en retour</a></li><li><a href="#faq">Veelgestelde vragen</a></li><li><a href="#">Algemene voorwaarden</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li>info@masaskincare.com</li><li>+31 6 38067498</li><li><a href="#">Instagram</a> · <a href="#">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2021 tot 2026 Masa Skincare</span><span>Concept: Monoline · monoline.nl</span></div>
+  </div>
+</footer>
+
+<div class="sticky-m" id="stm"><a href="#routine" class="btn btn-p">Vind je routine</a></div>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Winkelwagen">
+  <div class="dr-h"><h3>Je mandje</h3><button class="ib" id="cclose" aria-label="Sluiten"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="free"><span id="freetxt"></span><div class="bar"><i id="freebar"></i></div></div>
+  <div class="items" id="items"></div>
+  <div class="dr-f">
+    <div class="tot"><span>Subtotaal</span><b id="sub">€ 0,00</b></div>
+    <button class="btn btn-p" onclick="toast('Dit is een concept: hier start straks de echte checkout.')">Afrekenen</button>
+    <small>Betaal met iDEAL, Klarna, PayPal of creditcard</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const U='https://i0.wp.com/masaskincare.com/wp-content/uploads/';
+const im=(p,w)=>U+encodeURI(p).replace(/%25C2%25A9/g,'%C2%A9')+'?w='+w+'&ssl=1';
+const B='Masa-Skincare-3-©BintiHome-';
+const eur=n=>'€ '+n.toFixed(2).replace('.',',');
+
+const P={
+  dag:{n:'Blemish Dagcrème met Dode Zeezout & SPF30',s:'50 ml',p:14.95,c:'face',r:7,i:['2021/09/'+B+'275-scaled.jpg','2021/09/'+B+'249-scaled.jpg']},
+  clean:{n:'Cleansing Lotion met Dode Zeezout & Aloë Vera',s:'100 ml',p:15.95,c:'face',r:2,i:['2021/09/'+B+'6-scaled.jpg','2021/09/'+B+'17-scaled.jpg']},
+  exf:{n:'Facial Exfoliating Gel met Dode Zeezout & Walnoot',s:'90 ml',p:18.95,c:'face',r:1,i:['2021/09/'+B+'119-scaled.jpg','2021/09/'+B+'153-scaled.jpg']},
+  nacht:{n:'Nachtcrème met Dode Zeezout',s:'30 ml',p:18.95,c:'face',r:0,i:['2024/08/Masa-Skincare-2-©BintiHome-23-scaled.webp','2024/08/'+B+'271-scaled.webp']},
+  mask:{n:'Moddermasker met Dode Zee-modder & Sheaboter',s:'50 g',p:13.95,c:'face',r:0,i:['2022/10/'+B+'192-scaled.jpg','2022/10/'+B+'232-scaled.jpg']},
+  scrub:{n:'Arabica Koffie Body Scrub',s:'',p:16.95,c:'body',r:0,i:['2024/08/'+B+'55-scaled.webp','2024/08/'+B+'29-scaled.webp']},
+  lotion:{n:'Body Lotion tegen striae',s:'100 ml',p:15.95,c:'body',r:1,i:['2024/08/'+B+'173-scaled.webp','2024/08/'+B+'163-scaled.webp']},
+  hand:{n:'Handcrème met Dode Zeezout & Oudh-geur',s:'50 ml',p:11.95,c:'body',r:4,i:['2021/09/Masa-Skincare-©BintiHome-98-scaled.jpg','2021/09/Masa-Skincare-©BintiHome-100-scaled.jpg']}
+};
+const R={
+  am:{n:'Balance & Protect · A.M. routine',k:'Ochtend',p:44.95,it:['clean','exf','dag'],t:'Fris en beschermd de dag in. Reinigen, verfijnen en hydrateren met SPF 30.',img:'2021/09/'+B+'140-scaled.jpg',use:['Reinigen','Verfijnen','Beschermen']},
+  pm:{n:'Care & Restore · P.M. routine',k:'Avond',p:44.95,it:['clean','mask','nacht'],t:'Rustig afsluiten. Reinigen, zuiveren en je huid laten herstellen terwijl je slaapt.',img:'2026/03/'+B+'286-scaled.jpg',use:['Reinigen','Zuiveren','Herstellen']},
+  body:{n:'Body Boost',k:'Lichaam',p:39.95,it:['scrub','lotion','hand'],t:'Scrubben, voeden en zacht houden. Voor een stevige, stralende huid.',img:'2022/01/'+B+'4-scaled.jpg',use:['Scrubben','Voeden','Verzorgen']}
+};
+const COMPLEET={n:'Masa Skincare Compleet',p:108.95,img:'2024/08/WhatsApp-Image-2024-09-23-at-21.47.06-7.jpeg'};
+const REV=[
+ ['Ik had altijd last gehad van een slechte en droge huid, maar sinds het gebruik van de dagcrème merk ik echt dat mijn gezicht er zachter en rustiger door word. Echt een fijne creme en zeker een aanrader!','Xaf'],
+ ['Dit zijn producten die ik zeker in de toekomst wil blijven gebruiken. De crème voelt zacht aan, totaal niet vettig en trekt snel in! Het is altijd een zoektocht naar een fijne crème, maar dit is voor mij wel een blijvertje.','Enisa'],
+ ['Deze exfoliating gel is echt geweldig! Ruikt heerlijk, geeft een superschoon gevoel en je huid krijgt direct een glow. Love it!','Tamar'],
+ ['De crème voelt heerlijk aan en ruikt geweldig, niet te sterk maar precies goed. Het trekt snel in en mijn handen voelen echt meteen zachter.','M. Lamée'],
+ ['top product! ik gebruik het al bijna 4 maanden, het ruikt lekker en zorgt ervoor dat ik geen droge huid meer heb.','Mazen'],
+ ['Een heerlijke en zachte reiniger voor je huid. Haalt echt alle vuil en make-up resten weg. Zeer tevreden!','Tamar'],
+ ['Ik wilde even mijn tevredenheid uitspreken over jou producten!!! Ik vind de producten echt top!','Manar'],
+ ['Het maakt mijn huid enorm zacht en het laat mij zo lekker en schoon ruiken','Yar Cet']
+];
+const STAR='<svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>';
+document.querySelectorAll('[data-stars]').forEach(e=>e.innerHTML=STAR.repeat(+e.dataset.stars));
+
+// images
+document.getElementById('logo').src=im('2024/07/cropped-colorsMiddel-2@300x.png',300);
+document.getElementById('logo2').src=im('2024/07/cropped-colorsMiddel-2@300x.png',300);
+document.getElementById('heroimg').src=im('2024/11/Masa-Skincare-©BintiHome-45-scaled.webp',1400);
+document.getElementById('quizimg').src=im('2023/06/FF4A4661-scaled.jpg',1000);
+document.getElementById('seaimg').src=im('2023/06/FF4A5674-scaled-e1687272183903.jpg',1100);
+document.getElementById('st1').src=im('2025/10/Masa-Skincare-2-©BintiHome-11-scaled.jpg',700);
+document.getElementById('st2').src=im('2022/12/Masa-Skincare-©BintiHome-12-scaled.jpg',700);
+
+// usp
+const usp=['Gratis verzending in Nederland vanaf € 35','Op werkdagen voor 13:00 besteld, dezelfde dag verwerkt','Vegan en niet getest op dieren','Gemaakt in Jordanië','Ook bezorging in België'];
+document.getElementById('usp').innerHTML=[...usp,...usp].map(t=>'<span>'+t+'</span>').join('');
+
+// reviews total
+const nr=Object.values(P).reduce((a,b)=>a+b.r,0)+1; // +1 = Body Boost review
+document.getElementById('nrv').textContent=nr;
+document.getElementById('nrv2').textContent='uit '+nr+' reviews in onze webshop';
+
+// routines
+const los=r=>r.it.reduce((a,k)=>a+P[k].p,0);
+document.getElementById('rtg').innerHTML=Object.entries(R).map(([k,r])=>`
+<article class="rt reveal">
+  <div class="rt-img"><img src="${im(r.img,800)}" alt="${r.n}" loading="lazy"><span class="badge">${r.k}</span></div>
+  <div class="rt-b">
+    <h3>${r.n.split(' · ')[0]}</h3>
+    <p>${r.t}</p>
+    <ol class="steps">${r.it.map((x,i)=>`<li><div>${P[x].n.split(' met ')[0]}</div><span>${r.use[i]}</span></li>`).join('')}</ol>
+    <div class="rt-f"><div><span class="p">${eur(r.p)}</span><s>${eur(los(r))}</s><span class="save">Je bespaart ${eur(los(r)-r.p)}</span></div><button class="add" data-add="r:${k}">In mandje</button></div>
+  </div>
+</article>`).join('');
+document.getElementById('compleet').innerHTML=`
+  <div class="compleet-t"><span class="kicker">Alles in één</span><h3>Masa Skincare Compleet</h3><p>Gezicht én lichaam: het complete pakket om je huid van top tot teen te verzorgen. Mooi om cadeau te geven.</p><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><button class="add" data-add="compleet">In mandje · ${eur(COMPLEET.p)}</button></div></div>
+  <img src="${im(COMPLEET.img,1000)}" alt="Het complete Masa pakket" loading="lazy">`;
+
+// products
+document.getElementById('prg').innerHTML=Object.entries(P).map(([k,p])=>`
+<article class="pr reveal" data-c="${p.c}">
+  <div class="pr-img"><img src="${im(p.i[0],600)}" alt="${p.n}" loading="lazy"><img class="alt" src="${im(p.i[1],600)}" alt="" loading="lazy"><button class="qa" data-add="p:${k}">+ In mandje</button></div>
+  <div class="rv">${p.r?'<span class="stars">'+STAR.repeat(5)+'</span> '+p.r+(p.r>1?' reviews':' review'):'<span>&nbsp;</span>'}</div>
+  <h4>${p.n}</h4>
+  <div class="meta"><span>${p.s}</span><b>${eur(p.p)}</b></div>
+</article>`).join('');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
+  document.querySelectorAll('.pr').forEach(p=>p.hidden=!(t.dataset.f==='all'||p.dataset.c===t.dataset.f));
+});
+
+// reviews
+document.getElementById('rvg').innerHTML=REV.map(([t,n])=>`<div class="card reveal"><span class="stars">${STAR.repeat(5)}</span><p>${t}</p><div class="who"><b>${n}</b><span class="ver">Klant van Masa</span></div></div>`).join('');
+
+// quiz
+const st={};const steps=[...document.querySelectorAll('.q-step')];const prog=[...document.querySelectorAll('.q-prog i')];let hist=[1];
+function go(n){steps.forEach(s=>s.classList.toggle('on',+s.dataset.step===n));prog.forEach((p,i)=>p.classList.toggle('on',i<Math.min(n,3)));if(hist[hist.length-1]!==n)hist.push(n)}
+const TIPS={vlek:'Tip: de dagcrème bevat zinc oxide en lactic acid, die helpen bij vlekjes, littekens en pigment.',droog:'Tip: de nachtcrème met sheaboter en cacaoboter geeft extra voeding als je huid snel strak aanvoelt.',dof:'Tip: de exfoliating gel met walnootschilpoeder haalt dode huidcellen weg, zodat je huid weer kan stralen.',gevoelig:'Tip: begin met de cleansing lotion met aloë vera. Mild, en hij droogt je huid niet uit.'};
+function result(){
+  let key,html='';
+  if(st.q1==='lichaam')key='body';
+  else if(st.q1==='alles'||st.q1==='cadeau')key='compleet';
+  else key=st.q2==='pm'?'pm':st.q2==='am'?'am':'ampm';
+  const card=(img,title,txt,price,add)=>`<div class="res"><img src="${im(img,300)}" alt=""><div><h4>${title}</h4><p>${txt}</p><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="price">${price}</span><button class="add" data-add="${add}">In mandje</button></div></div></div>`;
+  if(key==='compleet')html=card(COMPLEET.img,'Masa Skincare Compleet',st.q1==='cadeau'?'Het hele assortiment in één pakket. Altijd raak als cadeau.':'Gezicht én lichaam in één pakket.',eur(COMPLEET.p),'compleet');
+  else if(key==='ampm')html=card(R.am.img,'A.M. + P.M. routine','Ochtend en avond: de volledige gezichtsroutine in zes stappen.',eur(R.am.p+R.pm.p),'r:am,r:pm');
+  else{const r=R[key];html=card(r.img,r.n,r.t,eur(r.p)+' <s style="color:var(--mute);font-weight:300;font-size:13px">'+eur(los(r))+'</s>','r:'+key)}
+  if(st.q3)html+=`<p class="tip">${TIPS[st.q3]}</p>`;
+  document.getElementById('result').innerHTML=html;go(4);
+}
+document.querySelectorAll('.q-step .opt').forEach(b=>b.onclick=()=>{
+  const s=+b.closest('.q-step').dataset.step;st['q'+s]=b.dataset.a;
+  if(s===1){delete st.q2;delete st.q3;b.dataset.a==='gezicht'?go(2):result()}
+  else if(s===2)go(3);else result();
+});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{hist.pop();go(hist.pop()||1)});
+document.getElementById('qreset').onclick=()=>{hist=[1];go(1)};
+
+// cart
+let cart=[];try{cart=JSON.parse(localStorage.getItem('masaCart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('masaCart',JSON.stringify(cart))}catch(e){}};
+function meta(id){
+  if(id==='compleet')return{n:COMPLEET.n,p:COMPLEET.p,img:COMPLEET.img};
+  const [t,k]=id.split(':');
+  if(t==='r')return{n:R[k].n,p:R[k].p,img:R[k].img};
+  return{n:P[k].n,p:P[k].p,img:P[k].i[0]};
+}
+function add(id){const f=cart.find(c=>c.id===id);f?f.q++:cart.push({id,q:1});save();render()}
+function render(){
+  const tot=cart.reduce((a,c)=>a+meta(c.id).p*c.q,0),n=cart.reduce((a,c)=>a+c.q,0);
+  const cnt=document.getElementById('cnt');cnt.textContent=n;cnt.hidden=!n;
+  document.getElementById('sub').textContent=eur(tot);
+  const left=35-tot;
+  document.getElementById('freetxt').innerHTML=left>0?'Nog <b>'+eur(left)+'</b> tot gratis verzending':'<b>Je verzending is gratis</b>';
+  document.getElementById('freebar').style.width=Math.min(100,tot/35*100)+'%';
+  document.getElementById('items').innerHTML=cart.length?cart.map(c=>{const m=meta(c.id);return`<div class="it"><img src="${im(m.img,200)}" alt=""><div><h6>${m.n}</h6><div class="qty"><button data-q="${c.id}" data-d="-1" aria-label="Minder">−</button><span>${c.q}</span><button data-q="${c.id}" data-d="1" aria-label="Meer">+</button></div></div><span class="pp">${eur(m.p*c.q)}</span></div>`}).join(''):'<p class="empty">Je mandje is nog leeg.</p>';
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){a.dataset.add.split(',').forEach(add);const o=a.textContent;a.classList.add('done');a.textContent='Toegevoegd';setTimeout(()=>{a.classList.remove('done');a.textContent=o},1400);openCart();return}
+  const q=e.target.closest('[data-q]');
+  if(q){const c=cart.find(x=>x.id===q.dataset.q);c.q+=+q.dataset.d;if(c.q<1)cart=cart.filter(x=>x!==c);save();render()}
+});
+const dr=document.getElementById('drawer'),ov=document.getElementById('ov');
+function openCart(){dr.classList.add('on');ov.classList.add('on')}
+function closeCart(){dr.classList.remove('on');ov.classList.remove('on')}
+document.getElementById('copen').onclick=openCart;document.getElementById('cclose').onclick=closeCart;ov.onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();mn.classList.remove('on')}});
+render();
+
+// mobile nav
+const mn=document.getElementById('mnav');
+document.getElementById('mopen').onclick=()=>mn.classList.add('on');
+document.getElementById('mclose').onclick=()=>mn.classList.remove('on');
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('on'));
+
+// newsletter + toast
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+document.getElementById('nf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Dank je! Dit is een concept, er is niets verstuurd.')};
+
+// sticky mobile cta: hide near quiz
+const stm=document.getElementById('stm');
+new IntersectionObserver(es=>es.forEach(x=>stm.classList.toggle('hide',x.isIntersecting))).observe(document.getElementById('routine'));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
